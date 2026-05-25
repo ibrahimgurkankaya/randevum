@@ -1,0 +1,763 @@
+@model Randevum.Models.AppointmentViewModel
+@{
+    ViewData["Title"] = "Randevu Oluştur - Randevum";
+    
+    // TempData mesajlarını ViewBag'e kopyala (JavaScript için)
+    if (TempData["SuccessMessage"] != null)
+    {
+        ViewBag.SuccessMessage = TempData["SuccessMessage"];
+        TempData.Keep("SuccessMessage"); // TempData'yı koru
+    }
+    if (TempData["ErrorMessage"] != null)
+    {
+        ViewBag.ErrorMessage = TempData["ErrorMessage"];
+        TempData.Keep("ErrorMessage"); // TempData'yı koru
+    }
+}
+
+<!-- Toast Notification Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Appointment Section -->
+<section class="appointment-section">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2 class="section-title">Randevu <span class="gradient-text">Oluştur</span></h2>
+            <p class="section-subtitle">Yeni randevunuzu hemen oluşturun</p>
+        </div>
+        
+        <div class="appointment-card">
+            <form asp-action="CreateAppointment" method="post" id="appointmentForm">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="FullName" class="form-label-custom">
+                                <i class="bi bi-person"></i> Ad Soyad
+                            </label>
+                            <input asp-for="FullName" type="text" class="form-control-custom" placeholder="Adınız ve Soyadınız" />
+                            <span asp-validation-for="FullName" class="field-validation-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="Phone" class="form-label-custom">
+                                <i class="bi bi-telephone"></i> Telefon
+                            </label>
+                            <input asp-for="Phone" type="tel" class="form-control-custom" placeholder="05XX XXX XX XX" />
+                            <span asp-validation-for="Phone" class="field-validation-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="form-group-custom">
+                        <label asp-for="Email" class="form-label-custom">
+                            <i class="bi bi-envelope"></i> E-posta
+                        </label>
+                        <input asp-for="Email" type="email" class="form-control-custom" placeholder="ornek@email.com" />
+                        <span asp-validation-for="Email" class="field-validation-error"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="AppointmentDate" class="form-label-custom">
+                                <i class="bi bi-calendar"></i> Randevu Tarihi
+                            </label>
+                            <input asp-for="AppointmentDate" type="date" class="form-control-custom" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="AppointmentDate" class="field-validation-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="AppointmentTime" class="form-label-custom">
+                                <i class="bi bi-clock"></i> Randevu Saati
+                            </label>
+                            <input asp-for="AppointmentTime" type="time" class="form-control-custom" />
+                            <span asp-validation-for="AppointmentTime" class="field-validation-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="ServiceType" class="form-label-custom">
+                                <i class="bi bi-briefcase"></i> Hizmet Türü
+                            </label>
+                            <select asp-for="ServiceType" class="form-control-custom" id="serviceTypeSelect">
+                                <option value="">Hizmet türü seçiniz</option>
+                                @if (ViewBag.ServiceList != null)
+                                {
+                                    var serviceList = ViewBag.ServiceList as List<Randevum.Models.Service>;
+                                    @if (serviceList != null)
+                                    {
+                                        @foreach (var service in serviceList)
+                                        {
+                                            <option value="@service.Name" data-duration="@service.DurationMinutes" data-price="@service.Price">
+                                                @service.Name - @service.Price.ToString("N2") ₺ (@service.DurationMinutes dk)
+                                            </option>
+                                        }
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="ServiceType" class="field-validation-error"></span>
+                            <small id="serviceDurationInfo" class="text-muted" style="color: rgba(180, 200, 230, 0.7); display: none; margin-top: 5px; display: block;">
+                                <i class="bi bi-info-circle"></i> Seçilen hizmet süresi: <span id="durationValue">-</span> dakika
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="Personnel" class="form-label-custom">
+                                <i class="bi bi-person-badge"></i> Personel
+                            </label>
+                            <select asp-for="Personnel" class="form-control-custom">
+                                <option value="">Personel seçiniz</option>
+                                @if (ViewBag.PersonnelList != null)
+                                {
+                                    var personnelList = ViewBag.PersonnelList as List<Randevum.Models.Personnel>;
+                                    @if (personnelList != null)
+                                    {
+                                        @foreach (var personnel in personnelList)
+                                        {
+                                            <option value="@personnel.FullName">@personnel.FullName</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="Personnel" class="field-validation-error"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="form-group-custom">
+                        <label asp-for="Notes" class="form-label-custom">
+                            <i class="bi bi-file-text"></i> Notlar (Opsiyonel)
+                        </label>
+                        <textarea asp-for="Notes" class="form-control-custom" rows="4" placeholder="Randevu hakkında eklemek istedikleriniz..."></textarea>
+                        <span asp-validation-for="Notes" class="field-validation-error"></span>
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn-appointment" id="submitBtn">
+                        <i class="bi bi-calendar-plus me-2"></i>Randevu Oluştur
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <style>
+        body {
+            background: linear-gradient(-45deg, #1e2332, #2a3441, #1f2937, #151b26);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(100,150,255,0.15)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.4;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @@keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @@keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .appointment-section {
+            padding: 80px 20px;
+            position: relative;
+            min-height: calc(100vh - 200px);
+        }
+
+        .appointment-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(30, 35, 50, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(100, 200, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            padding: 50px 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: rgba(180, 200, 230, 0.9);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group-custom {
+            position: relative;
+        }
+
+        .form-label-custom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(240, 245, 255, 0.95);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .form-label-custom i {
+            color: rgba(100, 200, 255, 0.95);
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(40, 50, 70, 0.9);
+            border: 2px solid rgba(100, 200, 255, 0.5);
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 1);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control-custom::placeholder {
+            color: rgba(160, 180, 210, 0.7);
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            background: rgba(50, 65, 90, 0.95);
+            border-color: rgba(100, 200, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(100, 200, 255, 0.4), 0 0 20px rgba(100, 200, 255, 0.5);
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .form-control-custom option {
+            background: rgba(40, 50, 70, 1);
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .form-control-custom[type="date"],
+        .form-control-custom[type="time"] {
+            color-scheme: dark;
+        }
+
+        .form-control-custom select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23dce6ff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 45px;
+        }
+
+        .btn-appointment {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 50%, #2c5aa0 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.4), 0 0 30px rgba(74, 144, 226, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-appointment::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-appointment:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-appointment:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(74, 144, 226, 0.6), 0 0 40px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-appointment:active {
+            transform: translateY(0);
+        }
+
+        .btn-appointment:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-appointment span,
+        .btn-appointment i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .validation-summary {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.5);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .field-validation-error {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Toast Notification Styles */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .toast-notification {
+            min-width: 320px;
+            max-width: 400px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            gap: 12px;
+            color: white;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+            animation: toastIconPulse 0.6s ease-out;
+        }
+
+        .toast-message {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .toast-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .toast-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .toast-progress {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .toast-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            transform-origin: left;
+            animation: toastProgress 5s linear forwards;
+        }
+
+        .toast-error {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        @@keyframes toastIconPulse {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @@keyframes toastProgress {
+            from {
+                transform: scaleX(1);
+            }
+            to {
+                transform: scaleX(0);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .appointment-card {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .toast-container {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+            }
+
+            .toast-notification {
+                min-width: auto;
+                max-width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        // Sayfa yüklendikten sonra form event listener'ı ekle
+        (function() {
+            'use strict';
+            
+            function initFormHandler() {
+                const form = document.getElementById('appointmentForm');
+                if (!form) {
+                    console.error('Form bulunamadı!');
+                    return;
+                }
+                
+                // Form gönderildiğinde AJAX ile gönder ve hemen alert göster
+                form.addEventListener('submit', function(e) {
+                    // ÖNEMLİ: preventDefault ilk satırda olmalı
+                    e.preventDefault(); 
+                    e.stopPropagation(); 
+                    e.stopImmediatePropagation(); // Diğer event listener'ları da durdur
+                
+                    const currentForm = this;
+                    const submitBtn = document.getElementById('submitBtn');
+                    const originalContent = submitBtn.innerHTML;
+                    const formData = new FormData(currentForm);
+            
+                    // Loading göster
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Randevu oluşturuluyor...';
+                    
+                    // Anti-forgery token ekle (zaten formData içinde var ama emin olalım)
+                    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                    if (token && !formData.has('__RequestVerificationToken')) {
+                        formData.append('__RequestVerificationToken', token);
+                    }
+                    
+                    console.log('Form gönderiliyor...', currentForm.action);
+                    
+                    // AJAX ile form gönder
+                    fetch(currentForm.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        },
+                        credentials: 'same-origin'
+                    })
+                    .then(response => {
+                        console.log('Response alındı:', response.status, response.headers.get('content-type'));
+                        
+                        // JSON response kontrolü
+                        const contentType = response.headers.get('content-type') || '';
+                        if (!contentType.includes('application/json')) {
+                            // JSON değilse, normal submit olmuş demektir - sayfayı yenile
+                            throw new Error('NORMAL_SUBMIT');
+                        }
+                        
+                        if (!response.ok) {
+                            return response.json().then(data => {
+                                throw new Error(data.message || 'Randevu oluşturulamadı');
+                            });
+                        }
+                        
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log('Response data:', data);
+                        
+                        if (data && data.success) {
+                            // HEMEN alert göster - randevu oluşturulduğu anda
+                            alert(data.message);
+                            
+                            // Formu temizle
+                            currentForm.reset();
+                            
+                            // Buton durumunu sıfırla
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalContent;
+                            
+                            // Toast notification (bir süre sonra)
+                            if (typeof showToast === 'function') {
+                                setTimeout(function() {
+                                    showToast(data.message, 'success');
+                                }, 500);
+                            }
+                        } else {
+                            throw new Error(data ? data.message : 'Randevu oluşturulamadı');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Hata:', error);
+                        
+                        // Eğer normal submit ise, formu normal şekilde gönder
+                        if (error.message === 'NORMAL_SUBMIT') {
+                            console.log('Normal form submit yapılıyor...');
+                            currentForm.submit();
+                            return;
+                        }
+                        
+                        // Buton durumunu sıfırla
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalContent;
+                        
+                        // Hata mesajını göster
+                        alert('Hata: ' + error.message);
+                    });
+                }); // Form event listener kapanış
+            }
+            
+            // Sayfa yüklendiğinde çalıştır
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initFormHandler);
+            } else {
+                // Sayfa zaten yüklendi
+                initFormHandler();
+            }
+        })(); // IIFE kapanış
+
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type} show`;
+            
+            const icon = type === 'success' 
+                ? '<i class="bi bi-check-circle-fill"></i>' 
+                : '<i class="bi bi-x-circle-fill"></i>';
+            
+            const bgColor = type === 'success' 
+                ? 'linear-gradient(135deg, #28a745 0%, #20c997 100%)'
+                : 'linear-gradient(135deg, #dc3545 0%, #c82333 100%)';
+            
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <div class="toast-icon">${icon}</div>
+                    <div class="toast-message">${message}</div>
+                    <button class="toast-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+                <div class="toast-progress"></div>
+            `;
+            
+            toast.style.background = bgColor;
+            container.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+            
+            // Progress bar animation
+            const progressBar = toast.querySelector('.toast-progress');
+            progressBar.style.animation = 'toastProgress 5s linear forwards';
+        }
+
+        // Sayfa yüklendiğinde alert göster
+        @if (ViewBag.SuccessMessage != null)
+        {
+            var successMsg = ViewBag.SuccessMessage?.ToString()?.Replace("'", "\\'").Replace("\"", "\\\"").Replace("\r", " ").Replace("\n", " ") ?? "";
+            <text>
+            // Hemen çalıştır (script yüklenir yüklenmez)
+            (function() {
+                var msg = '@Html.Raw(successMsg)';
+                if (msg && msg.trim() !== '') {
+                    // Alert göster - hemen
+                    alert(msg);
+                    
+                    // Toast notification (bir süre sonra)
+                    setTimeout(function() {
+                        if (typeof showToast === 'function') {
+                            showToast(msg, 'success');
+                        }
+                    }, 800);
+                }
+            })();
+            </text>
+        }
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            var errorMsg = ViewBag.ErrorMessage?.ToString()?.Replace("'", "\\'").Replace("\"", "\\\"").Replace("\r", " ").Replace("\n", " ") ?? "";
+            <text>
+            // Hemen çalıştır (script yüklenir yüklenmez)
+            (function() {
+                var msg = '@Html.Raw(errorMsg)';
+                if (msg && msg.trim() !== '') {
+                    // Alert göster - hemen
+                    alert(msg);
+                    
+                    // Toast notification (bir süre sonra)
+                    setTimeout(function() {
+                        if (typeof showToast === 'function') {
+                            showToast(msg, 'error');
+                        }
+                    }, 800);
+                }
+            })();
+            </text>
+        }
+
+
+        // Hizmet seçildiğinde süre bilgisini göster
+        document.getElementById('serviceTypeSelect')?.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const duration = selectedOption.getAttribute('data-duration');
+            const durationValue = document.getElementById('durationValue');
+            const durationInfo = document.getElementById('serviceDurationInfo');
+            
+            if (duration && durationValue) {
+                durationValue.textContent = duration;
+                if (durationInfo) {
+                    durationInfo.style.display = 'block';
+                }
+            } else {
+                if (durationInfo) {
+                    durationInfo.style.display = 'none';
+                }
+            }
+        });
+
+        // İlk yüklemede süre bilgisini göster (eğer hizmet seçiliyse)
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceSelect = document.getElementById('serviceTypeSelect');
+            if (serviceSelect && serviceSelect.value) {
+                serviceSelect.dispatchEvent(new Event('change'));
+        });
+    </script>
+}

@@ -1,0 +1,1194 @@
+﻿@model Randevum.Models.AppointmentViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa - Randevum";
+}
+
+<!-- Toast Notification Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-background">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-icon-wrapper">
+            <div class="hero-icon">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+        </div>
+        <h1 class="hero-title">
+            <span class="gradient-text">Randevum</span> ile<br>
+            Randevularınızı Kolayca Yönetin
+        </h1>
+        <p class="hero-description">
+            Modern ve kullanıcı dostu randevu sistemi ile işlerinizi kolaylaştırın.<br>
+            Hızlı, güvenli ve pratik çözüm.
+        </p>
+        <div class="hero-buttons">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-action="Logout" asp-controller="Home" method="post" class="d-inline">
+                    <button type="submit" class="btn-hero btn-secondary">
+                        <i class="bi bi-box-arrow-right me-2"></i>Çıkış Yap
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a asp-action="Login" class="btn-hero btn-primary">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Giriş Yap
+                </a>
+                <a asp-action="Register" class="btn-hero btn-secondary">
+                    <i class="bi bi-person-plus me-2"></i>Kayıt Ol
+                </a>
+            }
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number" data-target="1000">0</div>
+                <div class="stat-label">Aktif Kullanıcı</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="5000">0</div>
+                <div class="stat-label">Oluşturulan Randevu</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">% Memnuniyet</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2 class="section-title">Neden <span class="gradient-text">Randevum?</span></h2>
+            <p class="section-subtitle">Size özel tasarlanmış özelliklerle randevu yönetimini kolaylaştırıyoruz</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-lightning-charge"></i>
+                </div>
+                <h3>Hızlı İşlem</h3>
+                <p>Randevu oluşturma ve yönetme işlemlerinizi saniyeler içinde tamamlayın.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+                <h3>Güvenli Sistem</h3>
+                <p>Bilgileriniz en yüksek güvenlik standartlarıyla korunmaktadır.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-bell"></i>
+                </div>
+                <h3>Bildirimler</h3>
+                <p>Randevu hatırlatmaları ve güncellemeleri için anlık bildirimler alın.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+                <h3>Takvim Entegrasyonu</h3>
+                <p>Randevularınızı takvim uygulamalarınızla senkronize edin.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-phone"></i>
+                </div>
+                <h3>Mobil Uyumlu</h3>
+                <p>Tüm cihazlardan sorunsuz erişim sağlayın.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+                <h3>Raporlama</h3>
+                <p>Randevu geçmişinizi ve istatistiklerinizi görüntüleyin.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2 class="section-title">Nasıl <span class="gradient-text">Çalışır?</span></h2>
+            <p class="section-subtitle">Sadece 3 adımda randevunuzu oluşturun</p>
+        </div>
+        
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h3>Kayıt Olun</h3>
+                <p>Hızlı ve kolay kayıt işlemi ile sisteme giriş yapın</p>
+            </div>
+            
+            <div class="step-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <i class="bi bi-calendar-event"></i>
+                </div>
+                <h3>Randevu Oluşturun</h3>
+                <p>Tarih, saat ve hizmet türünü seçerek randevunuzu oluşturun</p>
+            </div>
+            
+            <div class="step-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+            
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <h3>Onaylayın</h3>
+                <p>Randevu bilgilerinizi kontrol edip onaylayın</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appointment Section -->
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <section id="appointment" class="appointment-section">
+        <div class="container-custom">
+            <div class="section-header">
+                <h2 class="section-title">Randevu <span class="gradient-text">Oluştur</span></h2>
+                <p class="section-subtitle">Yeni randevunuzu hemen oluşturun</p>
+</div>
+            
+            <div class="appointment-card">
+                <form asp-action="CreateAppointment" method="post" id="appointmentForm">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="form-group-custom">
+                                <label asp-for="FullName" class="form-label-custom">
+                                    <i class="bi bi-person"></i> Ad Soyad
+                                </label>
+                                <input asp-for="FullName" type="text" class="form-control-custom" placeholder="Adınız ve Soyadınız" />
+                                <span asp-validation-for="FullName" class="field-validation-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="form-group-custom">
+                                <label asp-for="Phone" class="form-label-custom">
+                                    <i class="bi bi-telephone"></i> Telefon
+                                </label>
+                                <input asp-for="Phone" type="tel" class="form-control-custom" placeholder="05XX XXX XX XX" />
+                                <span asp-validation-for="Phone" class="field-validation-error"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="Email" class="form-label-custom">
+                                <i class="bi bi-envelope"></i> E-posta
+                            </label>
+                            <input asp-for="Email" type="email" class="form-control-custom" placeholder="ornek@email.com" />
+                            <span asp-validation-for="Email" class="field-validation-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="form-group-custom">
+                                <label asp-for="AppointmentDate" class="form-label-custom">
+                                    <i class="bi bi-calendar"></i> Randevu Tarihi
+                                </label>
+                                <input asp-for="AppointmentDate" type="date" class="form-control-custom" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="AppointmentDate" class="field-validation-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="form-group-custom">
+                                <label asp-for="AppointmentTime" class="form-label-custom">
+                                    <i class="bi bi-clock"></i> Randevu Saati
+                                </label>
+                                <input asp-for="AppointmentTime" type="time" class="form-control-custom" />
+                                <span asp-validation-for="AppointmentTime" class="field-validation-error"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="form-group-custom">
+                                <label asp-for="ServiceType" class="form-label-custom">
+                                    <i class="bi bi-briefcase"></i> Hizmet Türü
+                                </label>
+                                <select asp-for="ServiceType" class="form-control-custom">
+                                    <option value="">Hizmet türü seçiniz</option>
+                                    @if (ViewBag.ServiceList != null)
+                                    {
+                                        var serviceList = ViewBag.ServiceList as List<Randevum.Models.Service>;
+                                        @if (serviceList != null)
+                                        {
+                                            @foreach (var service in serviceList)
+                                            {
+                                                <option value="@service.Name">@service.Name - @service.Price.ToString("N2") ₺</option>
+                                            }
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="ServiceType" class="field-validation-error"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="form-group-custom">
+                                <label asp-for="Personnel" class="form-label-custom">
+                                    <i class="bi bi-person-badge"></i> Personel
+                                </label>
+                                <select asp-for="Personnel" class="form-control-custom">
+                                    <option value="">Personel seçiniz</option>
+                                    @if (ViewBag.PersonnelList != null)
+                                    {
+                                        var personnelList = ViewBag.PersonnelList as List<Randevum.Models.Personnel>;
+                                        @if (personnelList != null)
+                                        {
+                                            @foreach (var personnel in personnelList)
+                                            {
+                                                <option value="@personnel.FullName">@personnel.FullName</option>
+                                            }
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="Personnel" class="field-validation-error"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-group-custom">
+                            <label asp-for="Notes" class="form-label-custom">
+                                <i class="bi bi-file-text"></i> Notlar (Opsiyonel)
+                            </label>
+                            <textarea asp-for="Notes" class="form-control-custom" rows="4" placeholder="Randevu hakkında eklemek istedikleriniz..."></textarea>
+                            <span asp-validation-for="Notes" class="field-validation-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn-appointment" id="submitBtn">
+                            <i class="bi bi-calendar-plus me-2"></i>Randevu Oluştur
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+}
+else
+{
+    <section id="appointment" class="appointment-section">
+        <div class="container-custom">
+            <div class="login-prompt-card">
+                <div class="login-prompt-content">
+                    <i class="bi bi-lock-fill"></i>
+                    <h3>Randevu Oluşturmak İçin Giriş Yapın</h3>
+                    <p>Randevu oluşturabilmek için lütfen hesabınıza giriş yapın.</p>
+                    <a asp-controller="Home" asp-action="Login" class="btn-login-prompt">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Giriş Yap
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <style>
+        body {
+            background: linear-gradient(-45deg, #1e2332, #2a3441, #1f2937, #151b26);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(100,150,255,0.15)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.4;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @@keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @@keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 80px 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(53, 122, 189, 0.1));
+            animation: floatShape 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 250px;
+            height: 250px;
+            bottom: 10%;
+            left: 50%;
+            animation-delay: 10s;
+        }
+
+        @@keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            33% { transform: translate(30px, -30px) scale(1.1); opacity: 0.5; }
+            66% { transform: translate(-20px, 20px) scale(0.9); opacity: 0.4; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-icon-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .hero-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(74, 144, 226, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @@keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-icon i {
+            font-size: 60px;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 30px rgba(100, 200, 255, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: rgba(180, 200, 230, 0.9);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn-hero {
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-hero.btn-primary {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-hero.btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(74, 144, 226, 0.6);
+            color: white;
+        }
+
+        .btn-hero.btn-secondary {
+            background: rgba(40, 50, 70, 0.9);
+            color: rgba(255, 255, 255, 1);
+            border: 2px solid rgba(100, 200, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-hero.btn-secondary:hover {
+            background: rgba(50, 65, 90, 0.95);
+            border-color: rgba(100, 200, 255, 0.8);
+            transform: translateY(-3px);
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .hero-stats .stat-item {
+            text-align: center;
+        }
+
+        .hero-stats .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(100, 150, 255, 1);
+            margin-bottom: 5px;
+        }
+
+        .hero-stats .stat-label {
+            font-size: 0.9rem;
+            color: rgba(180, 200, 230, 0.9);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: rgba(180, 200, 230, 0.9);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(30, 35, 50, 0.92);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(100, 200, 255, 0.5);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(100, 150, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(100, 200, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(100, 200, 255, 0.5);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.4);
+        }
+
+        .feature-icon i {
+            font-size: 36px;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: rgba(180, 200, 230, 0.9);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* How It Works Section */
+        .how-it-works-section {
+            padding: 100px 20px;
+            background: rgba(25, 30, 42, 0.7);
+            position: relative;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step-item {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            background: rgba(30, 35, 50, 0.92);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(100, 200, 255, 0.5);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            transform: translateY(-10px);
+            border-color: rgba(100, 200, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(100, 200, 255, 0.5);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(100, 150, 255, 0.2);
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            margin-top: 15px;
+        }
+
+        .step-icon i {
+            font-size: 36px;
+            color: rgba(100, 150, 255, 0.9);
+        }
+
+        .step-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 15px;
+        }
+
+        .step-item p {
+            color: rgba(180, 200, 230, 0.9);
+            line-height: 1.6;
+        }
+
+        .step-arrow {
+            font-size: 2rem;
+            color: rgba(100, 150, 255, 0.5);
+        }
+
+        /* Appointment Section */
+        .appointment-section {
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .appointment-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(30, 35, 50, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(100, 200, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .form-group-custom {
+            position: relative;
+        }
+
+        .form-label-custom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(240, 245, 255, 0.95);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .form-label-custom i {
+            color: rgba(100, 150, 255, 0.9);
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(40, 50, 70, 0.9);
+            border: 2px solid rgba(100, 200, 255, 0.5);
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 1);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control-custom::placeholder {
+            color: rgba(160, 180, 210, 0.7);
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            background: rgba(50, 65, 90, 0.95);
+            border-color: rgba(100, 200, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(100, 200, 255, 0.4), 0 0 20px rgba(100, 200, 255, 0.5);
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .form-control-custom option {
+            background: rgba(40, 50, 70, 1);
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .btn-appointment {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 50%, #2c5aa0 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.4), 0 0 30px rgba(74, 144, 226, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-appointment:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(74, 144, 226, 0.6), 0 0 40px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-appointment:active {
+            transform: translateY(0);
+        }
+
+        .login-prompt-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(30, 35, 50, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(100, 200, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .login-prompt-content i {
+            font-size: 64px;
+            color: rgba(100, 200, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .login-prompt-content h3 {
+            color: rgba(255, 255, 255, 1);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .login-prompt-content p {
+            color: rgba(180, 200, 230, 0.9);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn-login-prompt {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-login-prompt:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(74, 144, 226, 0.6);
+            color: white;
+        }
+
+        .validation-summary {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.5);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .field-validation-error {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Toast Notification Styles */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .toast-notification {
+            min-width: 320px;
+            max-width: 400px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            gap: 12px;
+            color: white;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .toast-message {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .toast-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .toast-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .toast-progress {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .toast-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            transform-origin: left;
+            animation: toastProgress 5s linear forwards;
+        }
+
+        .toast-error {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        @@keyframes toastProgress {
+            from {
+                transform: scaleX(1);
+            }
+            to {
+                transform: scaleX(0);
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            .step-arrow {
+                transform: rotate(90deg);
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .hero-stats .stat-number {
+                font-size: 2rem;
+            }
+
+            .appointment-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+
+    <script>
+        // Form gönderildiğinde loading göster
+        document.getElementById('appointmentForm')?.addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('submitBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Randevu oluşturuluyor...';
+            }
+        });
+
+        // Counter Animation
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            };
+
+            updateCounter();
+        }
+
+        // Intersection Observer for Stats
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        animateCounter(stat);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) {
+            observer.observe(heroStats);
+        }
+
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type} show`;
+            
+            const icon = type === 'success' 
+                ? '<i class="bi bi-check-circle-fill"></i>' 
+                : '<i class="bi bi-x-circle-fill"></i>';
+            
+            const bgColor = type === 'success' 
+                ? 'linear-gradient(135deg, #28a745 0%, #20c997 100%)'
+                : 'linear-gradient(135deg, #dc3545 0%, #c82333 100%)';
+            
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <div class="toast-icon">${icon}</div>
+                    <div class="toast-message">${message}</div>
+                    <button class="toast-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+                <div class="toast-progress"></div>
+            `;
+            
+            toast.style.background = bgColor;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+            
+            const progressBar = toast.querySelector('.toast-progress');
+            if (progressBar) {
+                progressBar.style.animation = 'toastProgress 5s linear forwards';
+            }
+        }
+
+        // Show toast on page load if messages exist
+        window.addEventListener('load', function() {
+            @if (TempData["SuccessMessage"] != null)
+            {
+                var successMsg = TempData["SuccessMessage"]?.ToString()?.Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") ?? "";
+                <text>
+                setTimeout(() => {
+                    showToast('@Html.Raw(successMsg)', 'success');
+                }, 300);
+                </text>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                var errorMsg = TempData["ErrorMessage"]?.ToString()?.Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") ?? "";
+                <text>
+                setTimeout(() => {
+                    showToast('@Html.Raw(errorMsg)', 'error');
+                }, 300);
+                </text>
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+}

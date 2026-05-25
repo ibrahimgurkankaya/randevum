@@ -1,0 +1,232 @@
+@model Randevum.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Randevum</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h1>Randevum</h1>
+                <p>Yeni hesap oluşturun</p>
+            </div>
+
+            <!-- Toast Notification Container -->
+            <div id="toastContainer" class="toast-container"></div>
+
+            <form asp-action="Register" method="post" id="registerForm">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+                <!-- Ad -->
+                <div class="form-group">
+                    <i class="bi bi-person input-icon"></i>
+                    <input asp-for="FirstName" type="text" placeholder="Adınız" autocomplete="given-name" />
+                    <span asp-validation-for="FirstName" class="field-validation-error"></span>
+                </div>
+
+                <!-- Soyad -->
+                <div class="form-group">
+                    <i class="bi bi-person-badge input-icon"></i>
+                    <input asp-for="LastName" type="text" placeholder="Soyadınız" autocomplete="family-name" />
+                    <span asp-validation-for="LastName" class="field-validation-error"></span>
+                </div>
+
+                <!-- Telefon -->
+                <div class="form-group">
+                    <i class="bi bi-telephone input-icon"></i>
+                    <input asp-for="Phone" type="tel" placeholder="Telefon Numaranız" autocomplete="tel" />
+                    <span asp-validation-for="Phone" class="field-validation-error"></span>
+                </div>
+
+                <!-- E-posta -->
+                <div class="form-group">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input asp-for="Email" type="email" placeholder="E-posta adresiniz" autocomplete="email" />
+                    <span asp-validation-for="Email" class="field-validation-error"></span>
+                </div>
+
+                <!-- Şifre -->
+                <div class="form-group">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input asp-for="Password" type="password" placeholder="Şifreniz" id="passwordInput" autocomplete="new-password" />
+                    <button type="button" class="password-toggle" id="togglePassword">
+                        <i class="bi bi-eye" id="eyeIcon"></i>
+                    </button>
+                    <span asp-validation-for="Password" class="field-validation-error"></span>
+                </div>
+
+                <!-- Şifre Tekrar -->
+                <div class="form-group">
+                    <i class="bi bi-lock-fill input-icon"></i>
+                    <input asp-for="ConfirmPassword" type="password" placeholder="Şifrenizi Tekrar Giriniz" id="confirmPasswordInput" autocomplete="new-password" />
+                    <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                        <i class="bi bi-eye" id="confirmEyeIcon"></i>
+                    </button>
+                    <span asp-validation-for="ConfirmPassword" class="field-validation-error"></span>
+                </div>
+
+                <!-- Kayıt Ol Butonu -->
+                <button type="submit" class="btn-login" id="submitBtn">
+                    <span><i class="bi bi-person-check me-2"></i>Kayıt Ol</span>
+                </button>
+            </form>
+
+            <!-- Giriş Yap Linki -->
+            <div class="register-link mt-4 text-center">
+                <p class="mb-0">
+                    Zaten üye misiniz? 
+                    <a asp-action="Login" class="register-text-link">Giriş Yap</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        // Şifre göster/gizle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('passwordInput');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('bi-eye');
+                eyeIcon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('bi-eye-slash');
+                eyeIcon.classList.add('bi-eye');
+            }
+        });
+
+        // Şifre tekrar göster/gizle
+        document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+            const confirmPasswordInput = document.getElementById('confirmPasswordInput');
+            const confirmEyeIcon = document.getElementById('confirmEyeIcon');
+            
+            if (confirmPasswordInput.type === 'password') {
+                confirmPasswordInput.type = 'text';
+                confirmEyeIcon.classList.remove('bi-eye');
+                confirmEyeIcon.classList.add('bi-eye-slash');
+            } else {
+                confirmPasswordInput.type = 'password';
+                confirmEyeIcon.classList.remove('bi-eye-slash');
+                confirmEyeIcon.classList.add('bi-eye');
+            }
+        });
+
+        // Form gönderildiğinde loading göster
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('submitBtn');
+            const btnSpan = submitBtn.querySelector('span');
+            
+            submitBtn.disabled = true;
+            btnSpan.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Kayıt yapılıyor...';
+        });
+
+        // Input focus animasyonları
+        document.querySelectorAll('.form-group input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth scroll to form errors
+        window.addEventListener('load', function() {
+            const errors = document.querySelector('.validation-summary, .field-validation-error');
+            if (errors) {
+                setTimeout(() => {
+                    errors.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            }
+        });
+
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type} show`;
+            
+            const icon = type === 'success' 
+                ? '<i class="bi bi-check-circle-fill"></i>' 
+                : '<i class="bi bi-x-circle-fill"></i>';
+            
+            const bgColor = type === 'success' 
+                ? 'linear-gradient(135deg, #28a745 0%, #20c997 100%)'
+                : 'linear-gradient(135deg, #dc3545 0%, #c82333 100%)';
+            
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <div class="toast-icon">${icon}</div>
+                    <div class="toast-message">${message}</div>
+                    <button class="toast-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+                <div class="toast-progress"></div>
+            `;
+            
+            toast.style.background = bgColor;
+            container.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+            
+            // Progress bar animation
+            const progressBar = toast.querySelector('.toast-progress');
+            progressBar.style.animation = 'toastProgress 5s linear forwards';
+        }
+
+        // Show toast on page load if messages exist
+        window.addEventListener('load', function() {
+            @if (TempData["SuccessMessage"] != null)
+            {
+                var successMsg = TempData["SuccessMessage"]?.ToString()?.Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") ?? "";
+                <text>
+                setTimeout(() => {
+                    showToast('@Html.Raw(successMsg)', 'success');
+                }, 300);
+                </text>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                var errorMsg = TempData["ErrorMessage"]?.ToString()?.Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") ?? "";
+                <text>
+                setTimeout(() => {
+                    showToast('@Html.Raw(errorMsg)', 'error');
+                }, 300);
+                </text>
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Veritabanı Bağlantı Testi";
+}
+
+<div class="container mt-5">
+    <h2>Veritabanı Bağlantı Testi</h2>
+    
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            <strong>Hata:</strong> @ViewBag.Error
+        </div>
+    }
+
+    <div class="card mt-3">
+        <div class="card-header">
+            <h5>Bağlantı Bilgileri</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>@ViewBag.ConnectionInfo</strong></p>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header">
+            <h5>Bağlantı Testi</h5>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.ConnectionTest != null)
+            {
+                dynamic test = ViewBag.ConnectionTest;
+                if (test.Success == true)
+                {
+                    <div class="alert alert-success">
+                        <strong>✓ Başarılı:</strong> @test.Message
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-danger">
+                        <strong>✗ Başarısız:</strong> @test.Message
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header">
+            <h5>Tablo Kontrolü</h5>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.TableTest != null)
+            {
+                dynamic test = ViewBag.TableTest;
+                if (test.Success == true)
+                {
+                    <div class="alert alert-success">
+                        <strong>✓ Başarılı:</strong> @test.Message
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <strong>⚠ Uyarı:</strong> @test.Message
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Ana Sayfaya Dön</a>
+        <a href="@Url.Action("TestDatabase", "Home")" class="btn btn-secondary">Yeniden Test Et</a>
+    </div>
+</div>
+

@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Randevum</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css?v=@DateTime.Now.Ticks" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Randevum.styles.css" asp-append-version="true" />
+    <style>
+        /* Force navbar styles - Override Bootstrap */
+        nav.navbar-modern,
+        nav.navbar-modern.navbar,
+        nav.navbar-modern.navbar-expand-lg {
+            background: rgba(30, 35, 50, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.3) !important;
+            padding: 10px 0 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1000 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+            margin-bottom: 0 !important;
+        }
+        nav.navbar-modern.scrolled {
+            padding: 8px 0 !important;
+        }
+        a.navbar-brand-modern,
+        .navbar-modern a.navbar-brand-modern {
+            display: flex !important;
+            align-items: center !important;
+            text-decoration: none !important;
+            font-size: 1.3rem !important;
+            font-weight: 500 !important;
+            color: rgba(255, 255, 255, 1) !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        a.navbar-brand-modern:hover,
+        .navbar-modern a.navbar-brand-modern:hover {
+            color: rgba(100, 200, 255, 1) !important;
+        }
+        .navbar-nav-modern {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0 !important;
+            list-style: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .nav-item-modern {
+            list-style: none !important;
+        }
+        a.nav-link-modern,
+        .navbar-modern a.nav-link-modern,
+        .nav-link-modern.nav-link {
+            display: flex !important;
+            align-items: center !important;
+            padding: 8px 16px !important;
+            color: rgba(200, 220, 250, 0.9) !important;
+            text-decoration: none !important;
+            font-weight: 400 !important;
+            font-size: 0.95rem !important;
+            border-radius: 0 !important;
+            transition: color 0.2s ease !important;
+            background: transparent !important;
+        }
+        a.nav-link-modern:hover,
+        .navbar-modern a.nav-link-modern:hover,
+        .nav-link-modern.nav-link:hover {
+            color: rgba(100, 200, 255, 1) !important;
+            background: transparent !important;
+        }
+        a.nav-link-disabled,
+        .nav-link-modern.nav-link-disabled {
+            color: rgba(170, 190, 220, 0.5) !important;
+            cursor: not-allowed !important;
+            opacity: 0.7 !important;
+            position: relative !important;
+        }
+        a.nav-link-disabled:hover,
+        .nav-link-modern.nav-link-disabled:hover {
+            color: rgba(170, 190, 220, 0.6) !important;
+            background: transparent !important;
+        }
+        a.nav-link-disabled::after {
+            content: '🔒' !important;
+            margin-left: 6px !important;
+            font-size: 0.85rem !important;
+        }
+        a.btn-login-nav,
+        .nav-link-modern.btn-login-nav {
+            background: transparent !important;
+            border: 1px solid rgba(100, 150, 255, 0.3) !important;
+            margin-right: 6px !important;
+            padding: 8px 18px !important;
+            font-size: 0.95rem !important;
+            font-weight: 500 !important;
+        }
+        a.btn-login-nav:hover,
+        .nav-link-modern.btn-login-nav:hover {
+            background: rgba(100, 200, 255, 0.2) !important;
+            border-color: rgba(100, 200, 255, 0.7) !important;
+            color: rgba(255, 255, 255, 1) !important;
+        }
+        a.btn-register-nav,
+        .nav-link-modern.btn-register-nav {
+            background: rgba(74, 144, 226, 0.8) !important;
+            color: white !important;
+            border: none !important;
+            padding: 8px 18px !important;
+            font-size: 0.95rem !important;
+            font-weight: 500 !important;
+        }
+        a.btn-register-nav:hover,
+        .nav-link-modern.btn-register-nav:hover {
+            background: rgba(74, 144, 226, 1) !important;
+            color: white !important;
+        }
+        a.user-profile,
+        .nav-link-modern.user-profile {
+            display: flex !important;
+            align-items: center !important;
+            padding: 8px 14px !important;
+            background: transparent !important;
+            border: 1px solid rgba(100, 150, 255, 0.2) !important;
+            border-radius: 4px !important;
+            gap: 8px !important;
+        }
+        span.user-name {
+            font-weight: 500 !important;
+            font-size: 0.95rem !important;
+            color: rgba(240, 245, 255, 0.95) !important;
+        }
+        /* Override Bootstrap navbar defaults */
+        .navbar-modern.navbar-expand-lg .navbar-nav {
+            flex-direction: row !important;
+        }
+        .navbar-modern .container-fluid {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+
+        /* Hamburger Menu Button */
+        .navbar-toggler-modern {
+            border: 1px solid rgba(100, 150, 255, 0.3) !important;
+            border-radius: 4px !important;
+            padding: 4px 8px !important;
+            background: transparent !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .navbar-toggler-modern:focus {
+            box-shadow: 0 0 0 2px rgba(100, 150, 255, 0.25) !important;
+        }
+
+        .navbar-toggler-modern:hover {
+            border-color: rgba(100, 200, 255, 0.7) !important;
+            background: rgba(50, 65, 90, 0.6) !important;
+        }
+
+        .navbar-toggler-icon-modern {
+            display: inline-block !important;
+            width: 22px !important;
+            height: 2px !important;
+            background: rgba(100, 150, 255, 0.9) !important;
+            position: relative !important;
+            transition: all 0.3s ease !important;
+            background-image: none !important;
+        }
+
+        .navbar-toggler-icon-modern::before,
+        .navbar-toggler-icon-modern::after {
+            content: '' !important;
+            position: absolute !important;
+            width: 22px !important;
+            height: 2px !important;
+            background: rgba(100, 150, 255, 0.9) !important;
+            left: 0 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .navbar-toggler-icon-modern::before {
+            top: -7px !important;
+        }
+
+        .navbar-toggler-icon-modern::after {
+            top: 7px !important;
+        }
+
+        /* Mobile Menu Styles */
+        @@media (max-width: 991.98px) {
+            .navbar-modern .container-fluid {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+            }
+
+            .navbar-brand-modern {
+                order: 1 !important;
+            }
+
+            .navbar-toggler-modern {
+                display: block !important;
+                order: 2 !important;
+                margin-left: auto !important;
+            }
+
+            .navbar-modern.navbar-expand-lg .navbar-nav {
+                flex-direction: column !important;
+                width: 100% !important;
+                margin-top: 20px !important;
+                gap: 5px !important;
+            }
+
+            .navbar-nav-modern {
+                flex-direction: column !important;
+                width: 100% !important;
+                margin-top: 20px !important;
+                gap: 5px !important;
+            }
+
+            .nav-link-modern {
+                width: 100% !important;
+                justify-content: flex-start !important;
+                padding: 12px 20px !important;
+            }
+
+            .user-profile {
+                width: 100% !important;
+                justify-content: space-between !important;
+            }
+
+            .dropdown-menu-modern {
+                width: 100% !important;
+                margin-top: 5px !important;
+            }
+
+            .btn-login-nav,
+            .btn-register-nav {
+                width: 100% !important;
+                margin: 5px 0 !important;
+            }
+        }
+
+        @@media (min-width: 992px) {
+            .navbar-toggler-modern {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar-modern navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand-modern" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-text">Randevum</span>
+                </a>
+                <button class="navbar-toggler navbar-toggler-modern" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon navbar-toggler-icon-modern"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav navbar-nav-modern me-auto">
+                        <li class="nav-item nav-item-modern">
+                            <a class="nav-link nav-link-modern" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house me-1"></i>Ana Sayfa
+                            </a>
+                        </li>
+                        <li class="nav-item nav-item-modern">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a class="nav-link nav-link-modern" asp-area="" asp-controller="Home" asp-action="CreateAppointment">
+                                    <i class="bi bi-calendar-plus me-1"></i>Randevu Oluştur
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="nav-link nav-link-modern nav-link-disabled" href="#" onclick="event.preventDefault(); window.location.href='@Url.Action("Login", "Home")'; return false;" title="Randevu oluşturmak için giriş yapmalısınız">
+                                    <i class="bi bi-calendar-plus me-1"></i>Randevu Oluştur
+                                </a>
+                            }
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item nav-item-modern">
+                                <a class="nav-link nav-link-modern" asp-area="" asp-controller="Home" asp-action="AdminPanel">
+                                    <i class="bi bi-shield-check me-1"></i>Admin Panel
+                                </a>
+                            </li>
+                            <li class="nav-item nav-item-modern">
+                                <a class="nav-link nav-link-modern" asp-area="" asp-controller="Home" asp-action="PersonnelManagement">
+                                    <i class="bi bi-people me-1"></i>Personel Yönetimi
+                                </a>
+                            </li>
+                            <li class="nav-item nav-item-modern">
+                                <a class="nav-link nav-link-modern" asp-area="" asp-controller="Home" asp-action="ServiceManagement">
+                                    <i class="bi bi-briefcase me-1"></i>Hizmet Yönetimi
+                                </a>
+                            </li>
+                            <li class="nav-item nav-item-modern">
+                                <a class="nav-link nav-link-modern" asp-area="" asp-controller="Home" asp-action="RevenueReport">
+                                    <i class="bi bi-graph-up me-1"></i>Gelir Raporu
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav navbar-nav-modern">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item nav-item-modern dropdown">
+                                <a class="nav-link nav-link-modern user-profile dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle me-1"></i>
+                                    <span class="user-name">@User.Identity.Name</span>
+                                    <i class="bi bi-chevron-down"></i>
+                                </a>
+                                <ul class="dropdown-menu-modern dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item-modern" href="#">
+                                            <i class="bi bi-person me-2"></i>Profil
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item-modern" href="#">
+                                            <i class="bi bi-calendar-check me-2"></i>Randevularım
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider-modern"></li>
+                                    <li>
+                                        <form asp-action="Logout" asp-controller="Home" method="post" class="d-inline">
+                                            <button type="submit" class="dropdown-item-modern dropdown-item-danger">
+                                                <i class="bi bi-box-arrow-right me-2"></i>Çıkış Yap
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item nav-item-modern">
+                                <a class="nav-link nav-link-modern btn-login-nav" asp-area="" asp-controller="Home" asp-action="Login">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i>Giriş Yap
+                                </a>
+                            </li>
+                            <li class="nav-item nav-item-modern">
+                                <a class="nav-link nav-link-modern btn-register-nav" asp-area="" asp-controller="Home" asp-action="Register">
+                                    <i class="bi bi-person-plus me-1"></i>Kayıt Ol
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+            @RenderBody()
+        </main>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - Randevum - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-modern');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Dropdown chevron rotation
+        document.addEventListener('DOMContentLoaded', function() {
+            const userProfile = document.querySelector('.user-profile');
+            if (userProfile) {
+                const chevron = userProfile.querySelector('.bi-chevron-down');
+                if (chevron) {
+                    userProfile.addEventListener('show.bs.dropdown', function() {
+                        chevron.style.transform = 'rotate(180deg)';
+                    });
+                    userProfile.addEventListener('hide.bs.dropdown', function() {
+                        chevron.style.transform = 'rotate(0deg)';
+                    });
+                }
+            }
+        });
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

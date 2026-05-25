@@ -1,0 +1,259 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* Modern Navbar Styles */
+.navbar-modern {
+  background: rgba(30, 35, 50, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(100, 200, 255, 0.3) !important;
+  padding: 10px 0 !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.navbar-modern.scrolled {
+  padding: 8px 0 !important;
+}
+
+.navbar-brand-modern {
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  font-size: 1.3rem !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+.navbar-brand-modern:hover {
+  color: rgba(220, 230, 255, 1) !important;
+}
+
+.brand-text {
+  color: rgba(220, 230, 255, 0.9) !important;
+}
+
+.navbar-toggler-modern {
+  border: 1px solid rgba(100, 150, 255, 0.2) !important;
+  border-radius: 3px !important;
+  padding: 4px 8px !important;
+  background: transparent !important;
+}
+
+.navbar-toggler-modern:hover {
+  border-color: rgba(100, 200, 255, 0.7) !important;
+  background: rgba(50, 65, 90, 0.6) !important;
+}
+
+.navbar-toggler-icon-modern {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: rgba(100, 150, 255, 0.9);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon-modern::before,
+.navbar-toggler-icon-modern::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background: rgba(100, 150, 255, 0.9);
+  left: 0;
+  transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon-modern::before {
+  top: -7px;
+}
+
+.navbar-toggler-icon-modern::after {
+  top: 7px;
+}
+
+.navbar-nav-modern {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item-modern {
+  position: relative;
+}
+
+.nav-link-modern {
+  display: flex !important;
+  align-items: center !important;
+  padding: 6px 12px !important;
+  color: rgba(200, 220, 250, 0.9) !important;
+  text-decoration: none !important;
+  font-weight: 400 !important;
+  font-size: 0.9rem !important;
+  border-radius: 0 !important;
+  transition: color 0.2s ease !important;
+}
+
+.nav-link-modern:hover {
+  color: rgba(100, 200, 255, 1) !important;
+}
+
+.btn-login-nav {
+  background: transparent !important;
+  border: 1px solid rgba(100, 150, 255, 0.3) !important;
+  margin-right: 6px !important;
+  padding: 6px 14px !important;
+}
+
+.btn-login-nav:hover {
+  background: rgba(100, 150, 255, 0.05) !important;
+  border-color: rgba(100, 150, 255, 0.5) !important;
+  color: rgba(220, 230, 255, 1) !important;
+}
+
+.btn-register-nav {
+  background: rgba(74, 144, 226, 0.8) !important;
+  color: white !important;
+  border: none !important;
+  padding: 6px 14px !important;
+}
+
+.btn-register-nav:hover {
+  background: rgba(74, 144, 226, 1) !important;
+  color: white !important;
+}
+
+.user-profile {
+  display: flex !important;
+  align-items: center !important;
+  padding: 5px 10px !important;
+  background: transparent !important;
+  border: 1px solid rgba(100, 150, 255, 0.2) !important;
+  border-radius: 4px !important;
+  gap: 6px !important;
+}
+
+.user-name {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: rgba(240, 245, 255, 0.95);
+}
+
+.user-profile::after {
+  display: none;
+}
+
+.user-profile .bi-chevron-down {
+  font-size: 0.7rem;
+  color: rgba(150, 170, 200, 0.6);
+  margin-left: 4px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-menu-modern {
+  background: rgba(30, 35, 50, 0.98) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(100, 200, 255, 0.35) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  padding: 4px !important;
+  margin-top: 6px !important;
+  min-width: 140px !important;
+}
+
+.dropdown-item-modern {
+  display: flex !important;
+  align-items: center !important;
+  padding: 8px 12px !important;
+  color: rgba(240, 245, 255, 0.95) !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  transition: background 0.15s ease !important;
+  font-weight: 400 !important;
+  font-size: 0.85rem !important;
+  border: none !important;
+  background: transparent !important;
+  width: 100% !important;
+  text-align: left !important;
+}
+
+.dropdown-item-modern:hover {
+  background: rgba(50, 65, 90, 0.8) !important;
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+.dropdown-item-danger {
+  color: rgba(255, 107, 107, 0.9) !important;
+}
+
+.dropdown-item-danger:hover {
+  background: rgba(220, 53, 69, 0.2);
+  color: #ff6b6b !important;
+}
+
+.dropdown-divider-modern {
+  margin: 8px 0;
+  border-color: rgba(100, 150, 255, 0.2);
+}
+
+/* Navbar Scroll Effect */
+.navbar-modern.scrolled .navbar-brand-modern {
+  font-size: 1.2rem !important;
+}
+
+@media (max-width: 991px) {
+  .navbar-nav-modern {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 20px;
+    gap: 5px;
+  }
+
+  .nav-link-modern {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 20px;
+  }
+
+  .user-profile {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dropdown-menu-modern {
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .btn-login-nav,
+  .btn-register-nav {
+    width: 100%;
+    margin: 5px 0;
+  }
+}

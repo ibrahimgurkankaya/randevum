@@ -1,0 +1,465 @@
+@model List<Randevum.Models.Service>
+@{
+    ViewData["Title"] = "Hizmet Yönetimi - Randevum";
+}
+
+<!-- Toast Notification Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Service Management Section -->
+<section class="service-management-section">
+    <div class="container-custom">
+        <div class="section-header">
+            <h2 class="section-title">Hizmet <span class="gradient-text">Yönetimi</span></h2>
+            <p class="section-subtitle">Hizmetleri ekleyin, düzenleyin ve yönetin</p>
+            <div class="admin-actions">
+                <a asp-action="CreateService" class="btn-add-service">
+                    <i class="bi bi-plus-circle me-2"></i>Yeni Hizmet Ekle
+                </a>
+            </div>
+        </div>
+
+        <!-- Service List -->
+        <div class="service-card">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="service-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hizmet Adı</th>
+                                <th>Fiyat</th>
+                                <th>Açıklama</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var service in Model)
+                            {
+                                <tr>
+                                    <td>@service.Id</td>
+                                    <td>@service.Name</td>
+                                    <td class="price-cell">@service.Price.ToString("N2") ₺</td>
+                                    <td>@(service.Description ?? "-")</td>
+                                    <td>
+                                        @if (service.IsActive)
+                                        {
+                                            <span class="status-badge status-active">Aktif</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge status-inactive">Pasif</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a asp-action="EditService" asp-route-id="@service.Id" class="btn-action btn-edit" title="Düzenle">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <form asp-action="DeleteService" method="post" class="d-inline" onsubmit="return confirm('Bu hizmeti silmek istediğinizden emin misiniz?');">
+                                                <input type="hidden" name="id" value="@service.Id" />
+                                                <button type="submit" class="btn-action btn-delete" title="Sil">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <i class="bi bi-briefcase"></i>
+                    <h3>Henüz hizmet yok</h3>
+                    <p>İlk hizmeti eklemek için "Yeni Hizmet Ekle" butonuna tıklayın.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        body {
+            background: linear-gradient(-45deg, #1e2332, #2a3441, #1f2937, #151b26);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(100,150,255,0.15)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.4;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @@keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @@keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container-custom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .service-management-section {
+            padding: 80px 20px;
+            position: relative;
+            min-height: calc(100vh - 200px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: rgba(180, 200, 230, 0.9);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .admin-actions {
+            margin-top: 20px;
+        }
+
+        .btn-add-service {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-add-service:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(40, 167, 69, 0.6);
+            color: white;
+        }
+
+        .service-card {
+            background: rgba(30, 35, 50, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(100, 200, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .service-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: rgba(255, 255, 255, 1);
+        }
+
+        .service-table thead {
+            background: rgba(40, 50, 70, 0.9);
+        }
+
+        .service-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 1);
+            border-bottom: 2px solid rgba(100, 200, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .service-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .service-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .service-table tbody tr:hover {
+            background: rgba(50, 65, 90, 0.7);
+        }
+
+        .price-cell {
+            color: rgba(100, 200, 255, 0.9);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .status-active {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .status-inactive {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .btn-edit {
+            background: rgba(74, 144, 226, 0.2);
+            color: #4a90e2;
+        }
+
+        .btn-edit:hover {
+            background: rgba(74, 144, 226, 0.4);
+            transform: scale(1.1);
+        }
+
+        .btn-delete {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        .btn-delete:hover {
+            background: rgba(220, 53, 69, 0.4);
+            transform: scale(1.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(180, 200, 230, 0.9);
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: rgba(100, 200, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 10px;
+        }
+
+        /* Toast Notification Styles */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .toast-notification {
+            min-width: 320px;
+            max-width: 400px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(400px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+            position: relative;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            gap: 12px;
+            color: white;
+        }
+
+        .toast-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .toast-message {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .toast-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .toast-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .toast-error {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        @@media (max-width: 768px) {
+            .service-table {
+                font-size: 0.8rem;
+            }
+
+            .service-table th,
+            .service-table td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+
+    <script>
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type} show`;
+            
+            const icon = type === 'success' 
+                ? '<i class="bi bi-check-circle-fill"></i>' 
+                : '<i class="bi bi-x-circle-fill"></i>';
+            
+            const bgColor = type === 'success' 
+                ? 'linear-gradient(135deg, #28a745 0%, #20c997 100%)'
+                : 'linear-gradient(135deg, #dc3545 0%, #c82333 100%)';
+            
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <div class="toast-icon">${icon}</div>
+                    <div class="toast-message">${message}</div>
+                    <button class="toast-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            `;
+            
+            toast.style.background = bgColor;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Show toast on page load if messages exist
+        window.addEventListener('load', function() {
+            @if (TempData["SuccessMessage"] != null)
+            {
+                var successMsg = TempData["SuccessMessage"]?.ToString()?.Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") ?? "";
+                <text>
+                setTimeout(() => {
+                    showToast('@Html.Raw(successMsg)', 'success');
+                }, 300);
+                </text>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                var errorMsg = TempData["ErrorMessage"]?.ToString()?.Replace("'", "\\'").Replace("\r", "").Replace("\n", " ") ?? "";
+                <text>
+                setTimeout(() => {
+                    showToast('@Html.Raw(errorMsg)', 'error');
+                }, 300);
+                </text>
+            }
+        });
+    </script>
+}
+
+
+
+
+
+
+
+
